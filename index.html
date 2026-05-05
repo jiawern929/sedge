@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sedge | The Art of Conversion</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "primary-fixed-dim": "#ffb596",
+                        "on-secondary-fixed-variant": "#474746",
+                        "inverse-on-surface": "#ffede8",
+                        "on-surface": "#380c00",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#5a4136",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        secondary: "#5f5e5e",
+                        "inverse-primary": "#ffb596",
+                        "on-secondary-container": "#636262",
+                        "surface-container-low": "#fff1ec",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#e2dfde",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        primary: "#a33e00",
+                        "primary-container": "#ff6600",
+                        "on-primary-fixed": "#360f00",
+                        surface: "#fff8f6",
+                        "accent-orange": "#FF6600",
+                        "electric-blue": "#0066FF",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "surface-muted": "#F8F9FA",
+                        outline: "#8e7164",
+                        "background-gallery": "#FFFFFF",
+                        "inverse-surface": "#581d06",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#ffd0c0",
+                        "on-primary-container": "#561d00",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#ffdbcf",
+                        "outline-variant": "#e3bfb1",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#7c2e00",
+                        "surface-container-high": "#ffe2d9",
+                        "primary-fixed": "#ffdbcd",
+                        "on-tertiary-container": "#2e3030",
+                        "surface-container-highest": "#ffdbcf",
+                        error: "#ba1a1a",
+                        "surface-bright": "#fff8f6",
+                        "on-background": "#380c00",
+                        "text-carbon": "#1A1A1A",
+                        "surface-container": "#ffe9e3",
+                        "text-on-dark": "#FFFFFF",
+                        "tertiary-container": "#969797",
+                        "surface-tint": "#a33e00",
+                        "tertiary-fixed": "#e2e2e2",
+                        background: "#fff8f6",
+                        tertiary: "#5d5f5f",
+                        "secondary-fixed": "#e5e2e1"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "stack-sm": "8px",
+                        gutter: "24px",
+                        "stack-md": "24px",
+                        "container-max": "1280px",
+                        "section-padding": "120px",
+                        "stack-lg": "48px"
+                    },
+                    fontFamily: {
+                        "headline-lg": ["Manrope"],
+                        "headline-xl": ["Manrope"],
+                        overline: ["Manrope"],
+                        "stat-display": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "body-md": ["Manrope"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-xl": ["64px", { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "800" }],
+                        overline: ["14px", { lineHeight: "1.2", letterSpacing: "0.1em", fontWeight: "700" }],
+                        "stat-display": ["48px", { lineHeight: "1", letterSpacing: "-0.01em", fontWeight: "800" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }]
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .glass-nav {
+            background: rgb(255, 255, 255);
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-track img {
+            margin-right: 6rem; /* gap between each logo */
+            flex-shrink: 0;
+        }
+
+        .glassmorphism-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        /* Chinese Typography Standards */
+        body {
+            letter-spacing: 0.01em;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+
+        .justify-text {
+            text-align: justify;
+            text-justify: inter-ideograph;
+        }
+
+        .nowrap {
+            white-space: nowrap;
+        }
+
+        .no-orphan {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body class="bg-background-gallery text-text-carbon font-body-md antialiased overflow-x-hidden">
+    <!-- TopNavBar -->
+    <nav
+        class="glass-nav font-manrope font-bold uppercase tracking-widest fixed full-width top-0 w-full z-50 border-b border-white/20 hidden md:flex">
+        <div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+            <div class="flex items-center">
+                <img src="./sedge.jpg" alt="Sedge Logo" class="h-[52px] w-auto object-contain mix-blend-multiply" />
+            </div>
+            <div class="flex space-x-8">
+                <a class="text-accent-orange border-b-2 border-accent-orange pb-1 hover:text-accent-orange transition-colors duration-300 transform hover:scale-[0.98] nowrap"
+                    href="#">首页</a>
+                <a class="text-neutral-600 hover:text-accent-orange transition-colors duration-300 transform hover:scale-[0.98] nowrap"
+                    href="#">案例</a>
+                <a class="text-neutral-600 hover:text-accent-orange transition-colors duration-300 transform hover:scale-[0.98] nowrap"
+                    href="#">市场营销</a>
+                <a class="text-neutral-600 hover:text-accent-orange transition-colors duration-300 transform hover:scale-[0.98] nowrap"
+                    href="#">价格</a>
+                <a class="text-neutral-600 hover:text-accent-orange transition-colors duration-300 transform hover:scale-[0.98] nowrap"
+                    href="#">关于我们</a>
+            </div>
+            <button
+                class="bg-accent-orange text-white font-bold px-6 py-3 rounded-full hover:scale-105 hover:shadow-lg transition-all duration-300 nowrap">立即咨询</button>
+        </div>
+    </nav>
+    <!-- Mobile Nav -->
+    <nav
+        class="glass-nav fixed top-0 w-full z-50 border-b border-white/20 flex md:hidden px-6 py-4 justify-between items-center">
+        <img src="./sedge.jpg" alt="Sedge Logo" class="h-[42px] w-auto object-contain mix-blend-multiply" />
+        <button class="text-black">
+            <span class="material-symbols-outlined text-3xl">menu</span>
+        </button>
+    </nav>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img alt="Modern office with young Asian professionals" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcdln4kkI4RW_vZ2a5WxOzJWnBddxM4A6OY8q4Z1jhNe8MepQmBuqcxfS_hCr1xO1Afu_UlC6iK6QrGgeU3JisnNtL2XEu60P8d0KjGobCTmxSbe44VA531QF1j9MrSVSY1a4xxiy48uijDNPoD_iV5xdrgD9iX_ljt8AvoWhShRn2gx5xcMfI5kNkVYuWQsVEHlDiAZ0EAxjNTcDEPsYvzaPLPkZGbEQzgTvaGYNuS6Q2Kx0TOICscaOeUsjGjMfyxgQUy1KXkhI" />
+            <!-- Radial Black Gradient for Text Legibility -->
+            <div
+                class="absolute inset-0 bg-black/40 bg-[radial-gradient(circle_at_center,_rgba(0,0,0,0.8)_0%,_rgba(0,0,0,0.3)_100%)]">
+            </div>
+        </div>
+        <div class="relative z-10 max-w-4xl mx-auto px-6 text-center text-white">
+            <div class="text-accent-orange font-bold uppercase tracking-[0.2em] mb-6 drop-shadow-md nowrap"><span
+                    class="nowrap">Top 1</span> <span class="nowrap">马来西亚</span><span class="nowrap">品牌营销公司</span></div>
+            <h1
+                class="font-headline-xl text-4xl md:text-headline-xl font-black mb-stack-md leading-tight drop-shadow-lg text-center">
+                从视觉美感到流量爆款，<br class="hidden md:block">让您的品牌<span class="nowrap">脱颖而出。</span>
+            </h1>
+            <div
+                class="font-body-lg text-lg md:text-body-lg text-white/90 mb-stack-lg max-w-3xl mx-auto leading-relaxed drop-shadow text-center">
+                <p>Sedge 提供一站式 <span class="no-orphan">视觉设计</span> x <span class="no-orphan">社交媒体运营</span> x <span
+                        class="no-orphan">精准客户方案</span>，<wbr>让您的品牌被<span class="nowrap">更多人看见</span>。</p>
+            </div>
+            <div class="flex flex-wrap gap-6 justify-center">
+                <button
+                    class="w-64 font-bold px-10 py-5 rounded-full hover:scale-105 transition-all duration-300 bg-accent-orange text-black hover:shadow-[0_0_20px_rgba(255,102,0,0.5)] nowrap">
+                    免费获取报价方案
+                </button>
+                <button
+                    class="w-64 font-bold px-10 py-5 rounded-full transition-all duration-300 bg-text-carbon text-white hover:bg-neutral-800 nowrap">
+                    查看往期案例
+                </button>
+            </div>
+        </div>
+    </section>
+    <!-- Trust Section -->
+    <section class="bg-surface-muted py-20 px-6 md:px-8 border-y border-secondary-container">
+        <div class="max-w-container-max mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="font-stat-display text-stat-display text-accent-orange font-bold mb-2">1M+</div>
+                    <div class="font-overline text-overline text-black uppercase tracking-widest nowrap">视频累计播放量</div>
+                </div>
+                <div>
+                    <div class="font-stat-display text-stat-display text-accent-orange font-bold mb-2">RM 1</div>
+                    <div class="font-overline text-overline text-black uppercase tracking-widest nowrap">最低广告投放 CPM
+                    </div>
+                </div>
+                <div>
+                    <div class="font-stat-display text-stat-display text-accent-orange font-bold mb-2">1,000+</div>
+                    <div class="font-overline text-overline text-black uppercase tracking-widest nowrap">累计设计帖子数</div>
+                </div>
+                <div>
+                    <div class="font-stat-display text-stat-display text-accent-orange font-bold mb-2">50+</div>
+                    <div class="font-overline text-overline text-black uppercase tracking-widest nowrap">助力品牌成功出圈</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Collaborating Clients Section -->
+    <section class="pt-20 pb-0 px-6 md:px-8 bg-white overflow-hidden">
+        <div class="max-w-container-max mx-auto mb-12">
+            <h2 class="font-headline-lg text-headline-lg text-black text-center nowrap">合作客户</h2>
+        </div>
+        <div class="relative max-w-7xl mx-auto">
+            <!-- Glassmorphism Container with Glow -->
+            <div class="glassmorphism-card rounded-3xl p-10 overflow-hidden relative">
+                <div class="absolute inset-0 bg-accent-orange/5 blur-3xl rounded-full scale-50 opacity-30"></div>
+                <!-- Infinite Scroll Carousel -->
+                <div class="marquee-track items-center">
+                    <!-- Set 1 -->
+                    <img src="./logo photo/431312592_422834663593052_4770385471042765102_n.jpg" alt="Client Logo 1" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/JJC.jpg" alt="JJC Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/SRJ.jpg" alt="SRJ Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/Sunty_logo (1).png" alt="Sunty Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/gx mobile.jpg" alt="GX Mobile Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/hupyun.png" alt="Hupyun Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/np_17538_1668075087.png" alt="NP Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/中医.png" alt="TCM Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <!-- Set 2 (duplicate for seamless loop) -->
+                    <img src="./logo photo/431312592_422834663593052_4770385471042765102_n.jpg" alt="Client Logo 1" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/JJC.jpg" alt="JJC Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/SRJ.jpg" alt="SRJ Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/Sunty_logo (1).png" alt="Sunty Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/gx mobile.jpg" alt="GX Mobile Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/hupyun.png" alt="Hupyun Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/np_17538_1668075087.png" alt="NP Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                    <img src="./logo photo/中医.png" alt="TCM Logo" class="h-20 w-auto object-contain hover:scale-110 transition-transform" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Core Services -->
+    <section class="pt-10 pb-section-padding px-6 md:px-8 max-w-container-max mx-auto">
+        <div class="mb-10">
+            <h2 class="font-headline-lg text-headline-lg text-black mb-4 text-center nowrap">三大核心业务</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter auto-rows-min">
+            <!-- Creative Design -->
+            <div
+                class="bg-white rounded-[24px] p-8 relative overflow-hidden group hover:-translate-y-1 hover:shadow-xl hover:border-accent-orange transition-all duration-300 border border-secondary-container">
+                <div class="relative z-10 flex flex-col justify-start h-full">
+                    <span
+                        class="material-symbols-outlined text-4xl text-accent-orange group-hover:text-accent-orange mb-4">design_services</span>
+                    <h3 class="font-headline-lg text-2xl font-bold mb-6 nowrap">视觉设计</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">branding_watermark</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">品牌标志与形象</span>
+                                <p class="text-sm text-secondary justify-text"><span class="nowrap">塑造具有辨识度</span>的<span
+                                        class="nowrap">品牌灵魂</span>。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">web</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">响应式网页设计</span>
+                                <p class="text-sm text-secondary justify-text"><span class="nowrap">兼顾审美</span>与 <span
+                                        class="nowrap">UX/UI 交互体验</span>。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">palette</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">各类视觉设计</span>
+                                <p class="text-sm text-secondary justify-text"><span class="nowrap">包含
+                                        Banner、海报</span><wbr>及<span class="nowrap">高点击率</span><span
+                                        class="nowrap">帖子封面</span>。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Social Media Management -->
+            <div
+                class="bg-white rounded-[24px] p-8 relative overflow-hidden group hover:-translate-y-1 hover:shadow-xl hover:border-accent-orange transition-all duration-300 border border-secondary-container">
+                <div class="relative z-10 flex flex-col justify-start h-full">
+                    <span
+                        class="material-symbols-outlined text-4xl text-accent-orange group-hover:text-accent-orange mb-4">campaign</span>
+                    <h3 class="font-headline-lg text-2xl font-bold mb-6 nowrap">社交媒体代运营</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">public</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">全平台覆盖</span>
+                                <p class="text-sm text-secondary justify-text"><span class="nowrap">FB / IG / XHS /
+                                        TikTok</span> <span class="nowrap">一站式管理</span>。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">strategy</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">定制化策略</span>
+                                <p class="text-sm text-secondary justify-text">针对<span
+                                        class="nowrap">不同平台属性</span><wbr>（如<span class="nowrap">小红书种草</span>、<span
+                                        class="nowrap">TikTok 趣味</span>）<wbr><span class="nowrap">定制内容</span>。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">trending_up</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">私域增长</span>
+                                <p class="text-sm text-secondary justify-text"><span
+                                        class="nowrap">专业评论区维护</span><wbr>与<span class="nowrap">私域引流引导</span>。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <!-- Traffic & Video -->
+            <div
+                class="rounded-[24px] p-8 relative overflow-hidden group hover:-translate-y-1 hover:shadow-xl hover:border-accent-orange transition-all duration-300 border bg-white border-secondary-container">
+                <div class="relative z-10 flex flex-col justify-start h-full">
+                    <span
+                        class="material-symbols-outlined text-4xl text-accent-orange group-hover:text-accent-orange mb-4">videocam</span>
+                    <h3 class="font-headline-lg text-2xl font-bold mb-6 nowrap">爆款流量驱动</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">ads_click</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">精准投放</span>
+                                <p class="text-sm text-secondary justify-text"><span class="nowrap">TikTok Ads</span>
+                                    &amp; <span class="nowrap">FB Ads</span> <span class="nowrap">效果监测</span>与<span
+                                        class="nowrap">优化</span>。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">movie_edit</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">短视频制作</span>
+                                <p class="text-sm text-secondary justify-text"><span class="nowrap">从脚本策划</span>、<span
+                                        class="nowrap">专业拍摄</span><wbr>到<span class="nowrap">精修剪辑</span>。</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-accent-orange mt-1">group_add</span>
+                            <div>
+                                <span class="font-bold block text-black nowrap">KOL/KOC 联动</span>
+                                <p class="text-sm text-secondary justify-text"><span
+                                        class="nowrap">专项“小红书达人探店”计划</span>，<wbr><span class="nowrap">精准引流转化</span>。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Advantages Section -->
+    <section
+        class="py-section-padding bg-gradient-to-br from-blue-50 to-indigo-50 px-6 md:px-8 border-y border-secondary-container">
+        <div class="max-w-container-max mx-auto mb-12">
+            <h2 class="font-headline-lg text-headline-lg text-black text-center nowrap">我们的优势</h2>
+        </div>
+        <div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div
+                class="bg-white rounded-3xl p-10 shadow-xl shadow-blue-900/5 flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-300">
+                <div
+                    class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mb-8 shadow-inner shadow-orange-200/50">
+                    <span class="material-symbols-outlined text-4xl text-accent-orange drop-shadow-sm">brush</span>
+                </div>
+                <h3 class="font-headline-lg text-2xl font-bold mb-4 text-black nowrap">审美驱动</h3>
+                <p class="font-body-md text-secondary leading-relaxed justify-text"><span
+                        class="nowrap">不止是设计</span>，<wbr><span class="nowrap">更是做“能卖货”的</span><span
+                        class="nowrap">品牌美学</span>。</p>
+            </div>
+            <div
+                class="bg-white rounded-3xl p-10 shadow-xl shadow-blue-900/5 flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-300">
+                <div
+                    class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mb-8 shadow-inner shadow-orange-200/50">
+                    <span class="material-symbols-outlined text-4xl text-accent-orange drop-shadow-sm">bar_chart</span>
+                </div>
+                <h3 class="font-headline-lg text-2xl font-bold mb-4 text-black nowrap">数据导向</h3>
+                <p class="font-body-md text-secondary leading-relaxed justify-text"><span class="nowrap">关注 ROI
+                        转化</span>，<wbr><span class="nowrap">让每一分广告费</span><wbr>都<span class="nowrap">掷地有声</span>。</p>
+            </div>
+            <div
+                class="bg-white rounded-3xl p-10 shadow-xl shadow-blue-900/5 flex flex-col items-center text-center group hover:-translate-y-2 transition-all duration-300">
+                <div
+                    class="w-20 h-20 bg-orange-50 rounded-2xl flex items-center justify-center mb-8 shadow-inner shadow-orange-200/50">
+                    <span class="material-symbols-outlined text-4xl text-accent-orange drop-shadow-sm">stars</span>
+                </div>
+                <h3 class="font-headline-lg text-2xl font-bold mb-4 text-black nowrap">闭环生态</h3>
+                <p class="font-body-md text-secondary leading-relaxed justify-text"><span
+                        class="nowrap">从平面到视频</span>，<wbr><span class="nowrap">从内容到投放</span>，<wbr>提供<span
+                        class="nowrap">全链路解决方案</span>。</p>
+            </div>
+        </div>
+    </section>
+    <!-- Success Stories Section -->
+    <section class="py-section-padding px-6 md:px-8 max-w-container-max mx-auto">
+        <div class="mb-12 text-center">
+            <h2 class="font-headline-lg text-headline-lg text-black mb-6 text-center nowrap">案例展示</h2>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button
+                    class="bg-accent-orange text-white font-bold px-6 py-2 rounded-full hover:bg-orange-600 transition-colors nowrap">全部</button>
+                <button
+                    class="bg-surface-muted text-text-carbon font-bold px-6 py-2 rounded-full hover:bg-neutral-200 transition-colors nowrap">视觉设计</button>
+                <button
+                    class="bg-surface-muted text-text-carbon font-bold px-6 py-2 rounded-full hover:bg-neutral-200 transition-colors nowrap">短视频</button>
+                <button
+                    class="bg-surface-muted text-text-carbon font-bold px-6 py-2 rounded-full hover:bg-neutral-200 transition-colors nowrap">小红书爆款</button>
+            </div>
+        </div>
+        <div
+            class="mb-12 relative w-full max-w-4xl mx-auto h-[400px] bg-neutral-200 rounded-[24px] overflow-hidden border border-secondary-container flex items-center justify-center">
+            <div class="absolute top-4 left-4 bg-white/80 px-3 py-1 rounded text-sm font-bold z-10">Before</div>
+            <div class="absolute top-4 right-4 bg-accent-orange/80 text-white px-3 py-1 rounded text-sm font-bold z-10">
+                After</div>
+            <div
+                class="absolute inset-y-0 left-1/2 w-1 bg-white cursor-ew-resize z-20 flex items-center justify-center">
+                <div class="w-8 h-8 bg-white rounded-full shadow flex items-center justify-center">
+                    <span class="material-symbols-outlined text-accent-orange text-sm">swap_horiz</span>
+                </div>
+            </div>
+            <p class="text-secondary">[Interactive Before &amp; After Slider Placeholder]</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div
+                class="aspect-video bg-surface-muted rounded-[24px] flex items-center justify-center border border-secondary-container hover:shadow-lg transition-shadow">
+                <p class="text-secondary">Portfolio Item 1</p>
+            </div>
+            <div
+                class="aspect-video bg-surface-muted rounded-[24px] flex items-center justify-center border border-secondary-container hover:shadow-lg transition-shadow">
+                <p class="text-secondary">Portfolio Item 2</p>
+            </div>
+            <div
+                class="aspect-video bg-surface-muted rounded-[24px] flex items-center justify-center border border-secondary-container hover:shadow-lg transition-shadow">
+                <p class="text-secondary">Portfolio Item 3</p>
+            </div>
+            <div
+                class="aspect-video bg-surface-muted rounded-[24px] flex items-center justify-center border border-secondary-container hover:shadow-lg transition-shadow">
+                <p class="text-secondary">Portfolio Item 4</p>
+            </div>
+        </div>
+    </section>
+    <!-- Process Flow -->
+    <section
+        class="py-section-padding px-6 md:px-8 max-w-container-max mx-auto overflow-x-auto border-t border-secondary-container">
+        <div class="mb-16 text-center">
+            <h2 class="font-headline-lg text-headline-lg text-text-carbon mb-4 text-center nowrap">服务流程</h2>
+        </div>
+        <div class="flex flex-col md:flex-row items-center justify-between relative min-w-[800px] py-8">
+            <div
+                class="absolute left-0 w-full h-[2px] border-t-2 border-dashed border-accent-orange/30 -translate-y-1/2 hidden md:block z-0 top-[64px]">
+            </div>
+            <div class="relative z-10 flex flex-col items-center group mb-8 md:mb-0">
+                <div
+                    class="w-16 h-16 bg-white border-2 border-text-carbon rounded-full flex items-center justify-center mb-4 group-hover:border-accent-orange transition-colors mx-auto">
+                    <span class="material-symbols-outlined text-text-carbon group-hover:text-accent-orange">forum</span>
+                </div>
+                <div class="font-bold text-lg text-center mb-2 nowrap">咨询诊断</div>
+                <p class="text-secondary text-sm text-center max-w-[200px] leading-relaxed justify-text"><span
+                        class="nowrap">深度挖掘</span>行业<span class="nowrap">痛点与需求</span>。</p>
+            </div>
+            <div class="relative z-10 flex flex-col items-center group mb-8 md:mb-0">
+                <div
+                    class="w-16 h-16 bg-white border-2 border-text-carbon rounded-full flex items-center justify-center mb-4 group-hover:border-accent-orange transition-colors mx-auto">
+                    <span class="material-symbols-outlined text-text-carbon group-hover:text-accent-orange">draw</span>
+                </div>
+                <div class="font-bold text-lg text-center mb-2 nowrap">方案定制</div>
+                <p class="text-secondary text-sm text-center max-w-[200px] leading-relaxed justify-text"><span
+                        class="nowrap">规划视觉风格</span><wbr>与<span class="nowrap">平台分发策略</span>。</p>
+            </div>
+            <div class="relative z-10 flex flex-col items-center group mb-8 md:mb-0">
+                <div
+                    class="w-16 h-16 bg-white border-2 border-text-carbon rounded-full flex items-center justify-center mb-4 group-hover:border-accent-orange transition-colors mx-auto">
+                    <span
+                        class="material-symbols-outlined text-text-carbon group-hover:text-accent-orange">auto_awesome</span>
+                </div>
+                <div class="font-bold text-lg text-center mb-2 nowrap">内容创作</div>
+                <p class="text-secondary text-sm text-center max-w-[200px] leading-relaxed justify-text"><span
+                        class="nowrap">视觉设计</span>、<span class="nowrap">短视频拍摄</span><wbr>与<span
+                        class="nowrap">后期制作</span>。</p>
+            </div>
+            <div class="relative z-10 flex flex-col items-center group mb-8 md:mb-0">
+                <div
+                    class="w-16 h-16 bg-white border-2 border-text-carbon rounded-full flex items-center justify-center mb-4 group-hover:border-accent-orange transition-colors mx-auto">
+                    <span
+                        class="material-symbols-outlined text-text-carbon group-hover:text-accent-orange">rocket_launch</span>
+                </div>
+                <div class="font-bold text-lg text-center mb-2 nowrap">投放分发</div>
+                <p class="text-secondary text-sm text-center max-w-[200px] leading-relaxed justify-text"><span
+                        class="nowrap">广告启动</span>、<span class="nowrap">达人对接</span><wbr>与<span
+                        class="nowrap">流量收割</span>。</p>
+            </div>
+            <div class="relative z-10 flex flex-col items-center group">
+                <div
+                    class="w-16 h-16 bg-white border-2 border-text-carbon rounded-full flex items-center justify-center mb-4 group-hover:border-accent-orange transition-colors mx-auto">
+                    <span
+                        class="material-symbols-outlined text-text-carbon group-hover:text-accent-orange">insert_chart</span>
+                </div>
+                <div class="font-bold text-lg text-center mb-2 nowrap">月度汇报</div>
+                <p class="text-secondary text-sm text-center max-w-[200px] leading-relaxed justify-text"><span
+                        class="nowrap">详细数据分析</span>，<wbr><span class="nowrap">持续迭代优化</span>。</p>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer
+        class="bg-black text-white pt-20 pb-10 px-8 grid grid-cols-1 md:grid-cols-4 gap-12 font-manrope text-sm font-light tracking-wide">
+        <div class="col-span-1 md:col-span-2 max-w-7xl mx-auto w-full">
+            <div class="mb-4">
+                <img src="./sedge.jpg" alt="Sedge Logo" class="h-[62px] w-auto object-contain invert brightness-200" style="mix-blend-mode: screen;" />
+            </div>
+            <p class="text-white mb-6 font-body-lg justify-text">您的品牌，值得被<span class="nowrap">更多人看见</span>。</p>
+            <p class="text-white">© 2026 Sedge Design &amp; Marketing. All Rights Reserved.</p>
+        </div>
+        <div>
+            <h4 class="font-bold text-lg mb-4 text-white nowrap">Contact</h4>
+            <ul class="space-y-2">
+                <li><a class="text-white hover:text-accent-orange transition-colors flex items-center gap-2 nowrap"
+                        href="#"><span class="material-symbols-outlined text-sm">mail</span>
+                        sedgemarketing66@gmail.com</a></li>
+                <li><a class="text-white hover:text-accent-orange transition-colors flex items-center gap-2 nowrap"
+                        href="#"><span class="material-symbols-outlined text-sm">location_on</span> Location</a></li>
+            </ul>
+            <div class="mt-6 flex gap-4">
+                <a class="text-white hover:text-accent-orange" href="#"><span
+                        class="material-symbols-outlined">facebook</span></a>
+                <a class="text-white hover:text-accent-orange" href="#"><span
+                        class="material-symbols-outlined">photo_camera</span></a>
+                <a class="text-white hover:text-accent-orange" href="#"><span
+                        class="material-symbols-outlined">music_note</span></a>
+                <a class="text-white hover:text-accent-orange" href="#"><span
+                        class="material-symbols-outlined">shopping_bag</span></a>
+            </div>
+        </div>
+        <div>
+            <h4 class="font-bold text-lg mb-4 text-white nowrap">WhatsApp</h4>
+            <div class="bg-white p-2 w-32 h-32 rounded flex items-center justify-center border-2 border-accent-orange">
+                <span class="material-symbols-outlined text-text-carbon text-4xl">qr_code_2</span>
+            </div>
+            <p class="text-white mt-2 text-xs">Scan for WhatsApp</p>
+        </div>
+    </footer>
+</body>
+
+</html>
